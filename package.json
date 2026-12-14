@@ -1,0 +1,48 @@
+{
+  "name": "awesome-agent-rules",
+  "version": "0.1.0",
+  "description": "Curated, versioned coding rules you add to any project with one command, in the native format of every agent your team uses.",
+  "type": "module",
+  "license": "CC0-1.0",
+  "author": "NHTanvir",
+  "keywords": [
+    "cursor-rules",
+    "agents-md",
+    "claude-md",
+    "copilot-instructions",
+    "gemini-cli",
+    "awesome"
+  ],
+  "bin": {
+    "awesome-agent-rules": "lib/cli.js"
+  },
+  "files": [
+    "lib",
+    "rules",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "format": "biome check --write .",
+    "lint:rules": "node lib/cli.js lint",
+    "readme": "node lib/cli.js readme",
+    "check": "biome check . && tsc --noEmit && vitest run",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": ">=2.9 <3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "awesome-lint": "2.3.0",
+    "tsup": "9.0.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
